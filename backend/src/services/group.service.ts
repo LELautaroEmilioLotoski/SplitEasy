@@ -1,0 +1,61 @@
+import { randomBytes } from "node:crypto";
+import { AppDataSource } from "../config/data-source";
+import { Group } from "../entities/Group";
+import { Participant } from "../entities/Participant";
+import { GroupNotFoundError } from "../errors";
+import { toExpenseResponse, toParticipantResponse } from "../utils/serializers";
+import { CreateGroupInput } from "../validators/group.validator";
+import { calculateBalances } from "./balance.service";
+import { findExpensesByGroupId } from "../validators/expense.queries";
+
+const generateShareToken = (): string => randomBytes(24).toString("base64url");
+
+export async function createGroup(input: CreateGroupInput): Promise<Group> {
+  const repository = AppDataSource.getRepository(Group);
+
+  const group = repository.create({
+    name: input.name,
+    description: input.description ? input.description : null,
+    shareToken: generateShareToken(),
+  });
+
+  return repository.save(group);
+}
+
+export async function findGroupByToken(token: string): Promise<Group> {
+  const group = await AppDataSource.getRepository(Group).findOne({
+    where: { shareToken: token },
+  });
+
+  if (!group) {
+    throw new GroupNotFoundError();
+  }
+
+  return group;
+}
+
+export async function getGroupDetail(token: string) {
+  const group = await findGroupByToken(token);
+
+  const [participants, expenses] = await Promise.all([
+    AppDataSource.getRepository(Participant).find({
+      where: { groupId: group.id },
+      order: { createdAt: "ASC" },
+    }),
+    findExpensesByGroupId(group.id),
+  ]);
+
+  return {
+    group: {
+      name: group.name,
+      description: group.description,
+      shareToken: group.shareToken,
+      createdAt: group.createdAt,
+      updatedAt: group.updatedAt,
+    },
+    participants: participants.map(toParticipantResponse),
+    expenses: expenses.map(toExpenseResponse),
+    balances: calculateBalances(participants, expenses),
+    totalSpent: expenses.reduce((sum, expense) => sum + expense.amount, 0),
+  };
+}
