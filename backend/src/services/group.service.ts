@@ -5,8 +5,9 @@ import { Participant } from "../entities/Participant";
 import { GroupNotFoundError } from "../errors";
 import { toExpenseResponse, toParticipantResponse } from "../utils/serializers";
 import { CreateGroupInput } from "../validators/group.validator";
-import { calculateBalances } from "./balance.service";
+import { calculateBalances, summarizeBalances } from "./balance.service";
 import { findExpensesByGroupId } from "../validators/expense.queries";
+import { Settlement } from "../entities/Settlement";
 
 const generateShareToken = (): string => randomBytes(24).toString("base64url");
 
@@ -37,13 +38,19 @@ export async function findGroupByToken(token: string): Promise<Group> {
 export async function getGroupDetail(token: string) {
   const group = await findGroupByToken(token);
 
-  const [participants, expenses] = await Promise.all([
+  const [participants, expenses, paidSettlements] = await Promise.all([
     AppDataSource.getRepository(Participant).find({
       where: { groupId: group.id },
       order: { createdAt: "ASC" },
     }),
     findExpensesByGroupId(group.id),
+    AppDataSource.getRepository(Settlement).find({
+      where: { groupId: group.id, isPaid: true },
+    }),
   ]);
+
+  const balances = calculateBalances(participants, expenses, paidSettlements);
+  const { allSettled, pendingAmount } = summarizeBalances(balances);
 
   return {
     group: {
@@ -55,7 +62,8 @@ export async function getGroupDetail(token: string) {
     },
     participants: participants.map(toParticipantResponse),
     expenses: expenses.map(toExpenseResponse),
-    balances: calculateBalances(participants, expenses),
+    balances,
     totalSpent: expenses.reduce((sum, expense) => sum + expense.amount, 0),
+    settlementStatus: { allSettled, pendingAmount },
   };
 }

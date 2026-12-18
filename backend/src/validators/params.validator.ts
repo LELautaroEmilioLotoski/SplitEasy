@@ -15,3 +15,7 @@ export const participantIdParamSchema = z.object({
 export const expenseIdParamSchema = z.object({
   id: z.string().uuid("El identificador del gasto no es válido"),
 });
+
+export const settlementIdParamSchema = z.object({
+  id: z.string().uuid("El identificador de la transferencia no es válido"),
+});

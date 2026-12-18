@@ -6,6 +6,7 @@ import { createGroupSchema } from "../validators/group.validator";
 import { tokenParamSchema } from "../validators/params.validator";
 import { participantsRouter } from "./participants.routes";
 import { expensesRouter } from "./expense.routes";
+import { settlementsRouter } from "./settlements.routes";
 
 export const groupsRouter = Router();
 
@@ -52,7 +53,7 @@ groupsRouter.post("/", validateBody(createGroupSchema), asyncHandler(createGroup
  *     tags:
  *       - Groups
  *     summary: Obtiene el detalle de un grupo
- *     description: Devuelve la información del grupo, sus participantes, gastos, balances calculados y el total gastado.
+ *     description: Devuelve la información del grupo, sus participantes, gastos, balances calculados (incluyendo transferencias pagadas) y el estado de liquidación.
  *     parameters:
  *       - $ref: '#/components/parameters/GroupToken'
  *     responses:
@@ -80,3 +81,5 @@ groupsRouter.get("/:token", validateParams(tokenParamSchema), asyncHandler(getGr
 groupsRouter.use("/:token/participants", participantsRouter);
 
 groupsRouter.use("/:token/expenses", expensesRouter);
+
+groupsRouter.use("/:token/settlements", settlementsRouter);
