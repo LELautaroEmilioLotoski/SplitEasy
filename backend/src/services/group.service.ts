@@ -11,18 +11,39 @@ import { Settlement } from "../entities/Settlement";
 
 const generateShareToken = (): string => randomBytes(24).toString("base64url");
 
-export async function createGroup(input: CreateGroupInput): Promise<Group> {
-  const repository = AppDataSource.getRepository(Group);
+export async function createGroup(
+  input: CreateGroupInput
+): Promise<{ group: Group; participants: Participant[] }> {
+  return AppDataSource.transaction(async (manager) => {
+    const group = await manager.save(
+      manager.create(Group, {
+        name: input.name,
+        description: input.description ? input.description : null,
+        shareToken: generateShareToken(),
+      })
+    );
 
-  const group = repository.create({
-    name: input.name,
-    description: input.description ? input.description : null,
-    shareToken: generateShareToken(),
+    const names = input.participants ?? [];
+    const createdAtBase = Date.now();
+
+    const participants =
+      names.length > 0
+        ? await manager.save(
+            manager.create(
+              Participant,
+              names.map((name, index) => ({
+                groupId: group.id,
+                name,
+                isActive: true,
+                createdAt: new Date(createdAtBase + index),
+              }))
+            )
+          )
+        : [];
+
+    return { group, participants };
   });
-
-  return repository.save(group);
 }
-
 export async function findGroupByToken(token: string): Promise<Group> {
   const group = await AppDataSource.getRepository(Group).findOne({
     where: { shareToken: token },

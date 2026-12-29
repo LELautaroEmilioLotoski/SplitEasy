@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-const participantName = z
+
+export const participantName = z
   .string({ message: "El nombre es obligatorio" })
   .trim()
   .min(1, "El nombre es obligatorio")
