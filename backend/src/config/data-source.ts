@@ -19,5 +19,5 @@ export const AppDataSource = new DataSource({
   database: process.env.DB_DATABASE || process.env.DB_NAME,
   synchronize: false,
   entities: [Group, Participant, Expense, ExpenseShare, Settlement],
-  migrations: ["src/migrations/*.ts"],
+  migrations: process.env.NODE_ENV === "test" ? [] : ["src/migrations/*.ts"],
 });
