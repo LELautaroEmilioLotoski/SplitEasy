@@ -1,8 +1,13 @@
 import { useParams } from "react-router-dom";
-import { PagePlaceholder } from "../components/PagePlaceholder";
+import { Settlements } from "../components/settlement/Settlements";
+import { NotFoundPage } from "./NotFoundPage";
 
 export function SettlementsPage() {
   const { token } = useParams();
 
-  return <PagePlaceholder title="Liquidación" task="Tarea 6.7" detail={`Token: ${token}`} />;
+  if (!token) {
+    return <NotFoundPage />;
+  }
+
+  return <Settlements key={token} token={token} />;
 }

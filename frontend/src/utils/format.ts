@@ -36,3 +36,7 @@ export function getTodayIsoDate(): string {
   const day = String(today.getDate()).padStart(2, "0");
   return `${today.getFullYear()}-${month}-${day}`;
 }
+
+export function formatTimestampDate(value: string): string {
+  return dateFormatter.format(new Date(value));
+}

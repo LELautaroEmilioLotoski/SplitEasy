@@ -62,7 +62,7 @@ export function GroupDashboard({ token }: GroupDashboardProps) {
 
       <ShareLinkCard token={token} groupName={detail.group.name} />
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
         <Card>
           <p className="text-sm text-slate-500">Total gastado</p>
           <p className="mt-1 font-display text-2xl font-bold">{formatMoney(detail.totalSpent)}</p>
