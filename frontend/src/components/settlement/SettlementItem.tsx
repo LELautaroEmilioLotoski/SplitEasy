@@ -19,7 +19,9 @@ export function SettlementItem({ settlement, saving, disabled, onToggle }: Settl
         className={classNames(
           "flex cursor-pointer items-center gap-4 rounded-2xl p-4 ring-1 ring-inset",
           "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-600",
-          isPaid ? "bg-emerald-50 ring-emerald-200" : "bg-white ring-slate-200",
+          isPaid
+            ? "bg-emerald-50 ring-emerald-200 dark:bg-emerald-950 dark:ring-emerald-800"
+            : "bg-surface ring-slate-200",
           disabled && "cursor-not-allowed opacity-80"
         )}
       >
@@ -39,11 +41,11 @@ export function SettlementItem({ settlement, saving, disabled, onToggle }: Settl
           </span>
           <span className="flex flex-wrap items-center gap-2 text-sm">
             {isPaid ? (
-              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 font-medium text-emerald-800">
+              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 font-medium text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200">
                 Pagada
               </span>
             ) : (
-              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-medium text-amber-900">
+              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-medium text-amber-900 dark:bg-amber-900 dark:text-amber-100">
                 Pendiente
               </span>
             )}
@@ -60,7 +62,7 @@ export function SettlementItem({ settlement, saving, disabled, onToggle }: Settl
         <span
           className={classNames(
             "shrink-0 font-display text-lg font-bold",
-            isPaid ? "text-emerald-800" : "text-slate-900"
+            isPaid ? "text-emerald-800 dark:text-emerald-300" : "text-slate-900"
           )}
         >
           {formatMoney(amount)}

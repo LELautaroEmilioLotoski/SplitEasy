@@ -9,7 +9,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   secondary:
     "bg-surface text-ink border border-line hover:bg-brand-50 hover:border-brand-200 focus-visible:outline-brand-600",
   ghost:
-    "text-muted hover:bg-brand-50 hover:text-brand-700 focus-visible:outline-brand-600",
+    "text-muted hover:bg-brand-50 hover:text-brand-700 dark:hover:text-brand-300 focus-visible:outline-brand-600",
   danger:
     "bg-rose-600 text-white hover:bg-rose-700 focus-visible:outline-rose-600",
 };

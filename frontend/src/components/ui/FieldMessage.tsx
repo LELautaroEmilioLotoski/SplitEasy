@@ -7,7 +7,7 @@ interface FieldMessageProps {
 export function FieldMessage({ id, error, hint }: FieldMessageProps) {
   if (error) {
     return (
-      <p id={id} role="alert" className="text-sm leading-relaxed text-rose-700">
+      <p id={id} role="alert" className="text-sm leading-relaxed text-rose-700 dark:text-rose-400">
         {error}
       </p>
     );

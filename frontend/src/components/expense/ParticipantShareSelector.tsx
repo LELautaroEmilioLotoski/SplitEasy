@@ -102,7 +102,7 @@ export function ParticipantShareSelector({
                 )}
               </div>
               {percentageError && (
-                <p role="alert" className="px-3 pb-2 text-sm text-rose-700">
+                <p role="alert" className="px-3 pb-2 text-sm text-rose-700 dark:text-rose-400">
                   {percentageError}
                 </p>
               )}
@@ -115,7 +115,10 @@ export function ParticipantShareSelector({
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-3 ring-1 ring-inset ring-slate-200">
           <p
             aria-live="polite"
-            className={classNames("text-sm font-medium", isExact ? "text-emerald-700" : "text-amber-800")}
+            className={classNames(
+              "text-sm font-medium",
+              isExact ? "text-emerald-700 dark:text-emerald-400" : "text-amber-800 dark:text-amber-300"
+            )}
           >
             Suma: {formatBasisPoints(summary.totalBasisPoints)} %{differenceNote}
             {summary.incomplete && " · Hay porcentajes sin completar"}

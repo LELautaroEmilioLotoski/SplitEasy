@@ -7,6 +7,23 @@
     <meta name="theme-color" content="#148365" />
     <meta name="description" content="Dividí gastos en grupo sin vueltas." />
     <title>SplitEasy · Dividí gastos en grupo</title>
+    <script>
+      (function () {
+        var storageKey = "spliteasy-theme";
+        var theme = "light";
+        try {
+          var stored = localStorage.getItem(storageKey);
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "dark";
+          }
+        } catch (e) {}
+        if (theme === "dark") document.documentElement.classList.add("dark");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0b1120" : "#148365");
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

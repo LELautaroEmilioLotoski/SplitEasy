@@ -34,7 +34,7 @@ export function Settlements({ token }: SettlementsProps) {
       <div>
         <Link
           to={`/groups/${token}`}
-          className="text-sm font-medium text-brand-700 underline-offset-4 hover:underline"
+          className="text-sm font-medium text-brand-700 underline-offset-4 hover:underline dark:text-brand-300"
         >
           ← Volver al grupo
         </Link>

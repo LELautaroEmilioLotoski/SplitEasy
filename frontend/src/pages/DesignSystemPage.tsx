@@ -21,9 +21,9 @@ const brandSwatches = [
 ];
 
 const semanticSwatches = [
-  { name: "A favor", className: "bg-emerald-50 text-emerald-800 ring-emerald-200" },
-  { name: "Debe", className: "bg-rose-50 text-rose-800 ring-rose-200" },
-  { name: "Pendiente", className: "bg-amber-50 text-amber-800 ring-amber-200" },
+  { name: "A favor", className: "bg-emerald-50 text-emerald-800 ring-emerald-200 dark:bg-emerald-950 dark:text-emerald-200 dark:ring-emerald-800" },
+  { name: "Debe", className: "bg-rose-50 text-rose-800 ring-rose-200 dark:bg-rose-950 dark:text-rose-200 dark:ring-rose-800" },
+  { name: "Pendiente", className: "bg-amber-50 text-amber-800 ring-amber-200 dark:bg-amber-950 dark:text-amber-200 dark:ring-amber-800" },
 ];
 
 export function DesignSystemPage() {

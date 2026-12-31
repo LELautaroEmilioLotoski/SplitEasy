@@ -8,8 +8,8 @@ interface BalancesCardProps {
 }
 
 const statusStyles: Record<BalanceStatus, { label: string; amountClass: string }> = {
-  creditor: { label: "Le deben", amountClass: "text-emerald-700" },
-  debtor: { label: "Debe", amountClass: "text-rose-700" },
+  creditor: { label: "Le deben", amountClass: "text-emerald-700 dark:text-emerald-400" },
+  debtor: { label: "Debe", amountClass: "text-rose-700 dark:text-rose-400" },
   even: { label: "Al día", amountClass: "text-slate-500" },
 };
 

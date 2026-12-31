@@ -11,8 +11,8 @@ interface AlertProps {
 }
 
 const variantClasses: Record<AlertVariant, string> = {
-  error: "bg-rose-50 text-rose-900 ring-rose-200",
-  success: "bg-brand-50 text-brand-900 ring-brand-200",
+  error: "bg-rose-50 text-rose-900 ring-rose-200 dark:bg-rose-950 dark:text-rose-100 dark:ring-rose-800",
+  success: "bg-brand-50 text-brand-900 ring-brand-200 dark:text-brand-300",
   info: "bg-canvas text-ink ring-line",
 };
 

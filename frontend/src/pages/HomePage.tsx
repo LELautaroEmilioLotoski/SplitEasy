@@ -36,9 +36,9 @@ const steps = [
 ];
 
 const exampleBalances = [
-  { name: "Ana", amount: "+ $ 5.000", className: "text-emerald-700" },
-  { name: "Bruno", amount: "− $ 1.000", className: "text-rose-700" },
-  { name: "Carla", amount: "− $ 4.000", className: "text-rose-700" },
+  { name: "Ana", amount: "+ $ 5.000", className: "text-emerald-700 dark:text-emerald-400" },
+  { name: "Bruno", amount: "− $ 1.000", className: "text-rose-700 dark:text-rose-400" },
+  { name: "Carla", amount: "− $ 4.000", className: "text-rose-700 dark:text-rose-400" },
 ];
 
 export function HomePage() {
@@ -46,7 +46,7 @@ export function HomePage() {
     <div className="space-y-16 sm:space-y-20">
       <section className="grid items-center gap-8 md:grid-cols-2">
         <div className="space-y-5">
-          <span className="inline-block rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-800 ring-1 ring-inset ring-brand-200">
+          <span className="inline-block rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-800 ring-1 ring-inset ring-brand-200 dark:text-brand-300">
             Gratis y sin registro
           </span>
           <h1 className="text-4xl font-extrabold leading-tight text-slate-900 sm:text-5xl">
@@ -82,7 +82,7 @@ export function HomePage() {
               </li>
             ))}
           </ul>
-          <div className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-inset ring-amber-200">
+          <div className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-inset ring-amber-200 dark:bg-amber-950 dark:text-amber-100 dark:ring-amber-800">
             <p className="font-semibold">Para dejar todo saldado</p>
             <p className="mt-1">Carla le paga $ 4.000 a Ana y Bruno le paga $ 1.000 a Ana.</p>
           </div>
@@ -109,7 +109,7 @@ export function HomePage() {
         </h2>
         <ol className="grid gap-4 sm:grid-cols-2">
           {steps.map((step, index) => (
-            <li key={step.title} className="flex gap-4 rounded-2xl bg-white p-5 ring-1 ring-slate-200">
+            <li key={step.title} className="flex gap-4 rounded-2xl bg-surface p-5 ring-1 ring-slate-200">
               <span
                 aria-hidden="true"
                 className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-600 font-display font-bold text-white"

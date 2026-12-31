@@ -18,7 +18,7 @@ export function ExpensesCard({ expenses, token }: ExpensesCardProps) {
           <p className="text-slate-600">Todavía no hay gastos cargados.</p>
           <Link
             to={`/groups/${token}/expenses/new`}
-            className="font-semibold text-brand-700 underline underline-offset-4"
+            className="font-semibold text-brand-700 underline underline-offset-4 dark:text-brand-300"
           >
             Agregar el primer gasto
           </Link>
@@ -35,7 +35,7 @@ export function ExpensesCard({ expenses, token }: ExpensesCardProps) {
                       Pagó {expense.payer.name} · {formatExpenseDate(expense.expenseDate)}
                       {expense.category !== "general" && ` · ${expense.category}`}
                     </p>
-                    <p className="mt-1 text-sm text-brand-700">Ver reparto</p>
+                    <p className="mt-1 text-sm text-brand-700 dark:text-brand-300">Ver reparto</p>
                   </div>
                   <p className="shrink-0 font-semibold">{formatMoney(expense.amount)}</p>
                 </summary>

@@ -1,4 +1,5 @@
 import { Link, Outlet } from "react-router-dom";
+import { ThemeToggle } from "../components/theme/ThemeToggle";
 import { ButtonLink } from "../components/ui/ButtonLink";
 
 export function MainLayout() {
@@ -12,13 +13,16 @@ export function MainLayout() {
           >
             <span
               aria-hidden="true"
-              className="grid size-8 place-items-center rounded-lg bg-brand-50 text-base font-bold text-brand-700 ring-1 ring-inset ring-brand-200"
+              className="grid size-8 place-items-center rounded-lg bg-brand-50 text-base font-bold text-brand-700 ring-1 ring-inset ring-brand-200 dark:text-brand-300"
             >
               ÷
             </span>
             SplitEasy
           </Link>
-          <ButtonLink to="/groups/new">Crear grupo</ButtonLink>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <ButtonLink to="/groups/new">Crear grupo</ButtonLink>
+          </div>
         </div>
       </header>
 
