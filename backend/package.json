@@ -7,10 +7,11 @@
     "dev": "tsx watch server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "typeorm": "tsx ./node_modules/typeorm/cli.js -d src/config/data-source",
+    "typeorm": "tsx ./node_modules/typeorm/cli.js -d src/config/data-source.ts",
     "migration:generate": "npm run typeorm -- migration:generate",
     "migration:run": "npm run typeorm -- migration:run",
     "migration:revert": "npm run typeorm -- migration:revert",
+    "migration:run:prod": "node ./node_modules/typeorm/cli.js -d dist/src/config/data-source.js migration:run",
     "test": "vitest run",
     "test:watch": "vitest"
   },

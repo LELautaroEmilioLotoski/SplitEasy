@@ -1,9 +1,6 @@
-
-import dotenv from "dotenv";
+import "dotenv/config";
 import { app } from "./app";
 import { AppDataSource } from "./src/config/data-source";
-
-dotenv.config();
 
 const PORT = process.env.PORT || 3000;
 
@@ -13,8 +10,8 @@ const startServer = async () => {
 
     console.log("PostgreSQL conectado correctamente");
 
-    app.listen(PORT, () => {
-      console.log(`SplitEasy API ejecutándose en puerto ${PORT}`);
+    app.listen(Number(PORT), "0.0.0.0", () => {
+      console.log(`SplitEasy API ejecutándose en puerto ${Number(PORT)}`);
     });
   } catch (error) {
     console.error("Error al iniciar el servidor:", error);
